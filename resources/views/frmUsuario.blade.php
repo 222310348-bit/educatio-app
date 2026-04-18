@@ -17,7 +17,7 @@
             <label for="Correo">Correo Electrónico</label>
             <input type="email" name="Correo" class="form-control" required>
             <label for="Contraseña">Contraseña</label>
-            <input type="password" name="contraseña" class="form-control" required>
+            <input type="password" name="Contraseña" class="form-control" required>
             <label for="IdRol_FK">Rol</label>
             <select name="IdRol_FK" class="form-control" required>
                 <option value="">Selecciona un rol</option>

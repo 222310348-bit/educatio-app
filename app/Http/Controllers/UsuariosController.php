@@ -33,12 +33,12 @@ class UsuariosController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $usuario =  new Usuarios();
-        $usuario->NombresU = $request->NombresU;
-        $usuario->ApellidosU = $request->ApellidosU;
-        $usuario->Correo = $request->Correo;
-        $usuario->Contraseña = $request->Contraseña;
-        $usuario->IdRol_FK = $request->IdRol_FK;
+        $usuario = new Usuarios();
+        $usuario->NombresU = $request->input('NombresU');
+        $usuario->ApellidosU = $request->input('ApellidosU');
+        $usuario->Correo = $request->input('Correo');
+        $usuario->Contraseña = $request->input('Contraseña', $request->input('contraseña'));
+        $usuario->IdRol_FK = $request->input('IdRol_FK');
         
         $usuario->save();
 
@@ -69,11 +69,11 @@ class UsuariosController extends Controller
     public function update(Request $request, int $IdUsuario_PK): RedirectResponse
     {
         $usuario = Usuarios::find($IdUsuario_PK);
-        $usuario->NombresU = $request->NombresU;
-        $usuario->ApellidosU = $request->ApellidosU;
-        $usuario->Correo = $request->Correo;
-        $usuario->Contraseña = $request->Contraseña;
-        $usuario->IdRol_FK = $request->IdRol_FK;
+        $usuario->NombresU = $request->input('NombresU');
+        $usuario->ApellidosU = $request->input('ApellidosU');
+        $usuario->Correo = $request->input('Correo');
+        $usuario->Contraseña = $request->input('Contraseña', $request->input('contraseña'));
+        $usuario->IdRol_FK = $request->input('IdRol_FK');
 
         $usuario->save();
 
